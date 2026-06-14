@@ -1,0 +1,17 @@
+version: 0.2
+
+phases:
+  pre_build:
+    commands:
+      - echo "Logging in to ECR..."
+      - aws ecr get-login-password --region us-east-1 | docker login --username AWS --password-stdin 116137269069.dkr.ecr.us-east-1.amazonaws.com
+  build:
+    commands:
+      - echo "Building image..."
+      - docker build -t restaurant-backend .
+      - docker tag restaurant-backend:latest 116137269069.dkr.ecr.us-east-1.amazonaws.com/restaurant-backend:latest
+  post_build:
+    commands:
+      - echo "Pushing image..."
+      - docker push 116137269069.dkr.ecr.us-east-1.amazonaws.com/restaurant-backend:latest
+      - echo "Done"

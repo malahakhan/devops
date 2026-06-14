@@ -1,0 +1,12 @@
+services:
+  app:
+    build: ./backend
+    ports:
+      - "8000:8000"
+    environment:
+      DATABASE_URL: sqlite:////app/data/restaurant.db
+    volumes:
+      - appdata:/app/data
+
+volumes:
+  appdata:
